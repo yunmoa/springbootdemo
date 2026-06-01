@@ -1,0 +1,22 @@
+server:
+  port: 8080 # 项目运行的端口
+
+spring:
+  datasource:
+    # url 后面指定了连接本地的 demo_db 数据库，并设置了字符集和时区
+    url: jdbc:mysql://localhost:3306/demo_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root # 👈 这里改成你安装MySQL时设置的密码！
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Redis 配置
+  redis:
+    host: localhost
+    port: 6379
+    password: # 如果你本地 Redis 没有设置密码，这里空着就行
+
+mybatis:
+  # 告诉 MyBatis 你的实体类在哪，方便后续自动映射
+  type-aliases-package: com.example.demo.entity
+  configuration:
+    map-underscore-to-camel-case: true # 开启下划线转驼峰（如 user_id 转 userId）
